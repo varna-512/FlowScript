@@ -1,0 +1,5 @@
+export function initEditor(){
+  const source=document.querySelector('#source'),gutter=document.querySelector('#gutter'),highlight=document.querySelector('#highlight');
+  function paint(){const code=source.value;gutter.textContent=Array.from({length:code.split('\n').length},(_,i)=>i+1).join('\n');const esc=code.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));highlight.innerHTML=esc.replace(/("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/g,'<span class="str">$1</span>').replace(/\b(START|END|INPUT|PRINT|IF|ELIF|ELSE|FOR|WHILE|FUNCTION|RETURN|BREAK|CONTINUE|IN|RANGE|AND|OR|NOT|TRUE|FALSE)\b/gi,'<span class="kw">$1</span>')+'\n'}
+  source.addEventListener('input',paint);source.addEventListener('scroll',()=>{gutter.scrollTop=source.scrollTop;highlight.scrollTop=source.scrollTop;highlight.scrollLeft=source.scrollLeft});source.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const a=source.selectionStart,b=source.selectionEnd;source.setRangeText('    ',a,b,'end');paint()}});paint();return source;
+}
